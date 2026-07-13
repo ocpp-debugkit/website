@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'OCPP DebugKit',
   description:
-    'Open-source DevTools for debugging OCPP charging sessions. Inspect traces, detect failures, and generate reports.',
+    'Open-source DevTools for debugging OCPP charging sessions: a browser-based trace inspector and TypeScript toolkit, plus a native desktop debugger.',
 };
 
 export default function RootLayout({
