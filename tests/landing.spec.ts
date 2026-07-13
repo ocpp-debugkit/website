@@ -7,24 +7,30 @@ test.describe('Landing page', () => {
     await expect(page.locator('h1')).toHaveText('OCPP DebugKit');
   });
 
-  test('hero has CTA links', async ({ page }) => {
+  test('hero has both product CTAs', async ({ page }) => {
     await page.goto('/');
-    const inspectorLink = page.getByRole('link', { name: 'Try Inspector' });
-    await expect(inspectorLink).toBeVisible();
-    await expect(inspectorLink).toHaveAttribute('href', '/inspector');
+    const inspector = page.getByRole('link', { name: 'Try the Inspector' });
+    await expect(inspector).toBeVisible();
+    await expect(inspector).toHaveAttribute('href', '/inspector');
 
-    const githubLink = page.getByRole('link', { name: 'View on GitHub' });
-    await expect(githubLink).toBeVisible();
-    await expect(githubLink).toHaveAttribute('href', /github\.com/);
+    const download = page.getByRole('link', { name: 'Download Studio' });
+    await expect(download).toBeVisible();
+    await expect(download).toHaveAttribute('href', '/docs/studio/install');
   });
 
-  test('features section is present', async ({ page }) => {
+  test('covers both products', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Features' })).toBeVisible();
-    await expect(page.getByText('Inspect').first()).toBeVisible();
-    await expect(page.getByText('Detect').first()).toBeVisible();
-    await expect(page.getByText('Test').first()).toBeVisible();
-    await expect(page.getByText('Report').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Two tools, one trace format' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Toolkit', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Studio', exact: true })).toBeVisible();
+  });
+
+  test('capabilities section is present', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'What it does' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Inspect', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Detect', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Report', exact: true })).toBeVisible();
   });
 
   test("what it's not section is present", async ({ page }) => {
@@ -38,7 +44,8 @@ test.describe('Landing page', () => {
   test('footer has links', async ({ page }) => {
     await page.goto('/');
     const footer = page.locator('footer');
-    await expect(footer.getByRole('link', { name: 'GitHub' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'Toolkit' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'Studio' })).toBeVisible();
     await expect(footer.getByRole('link', { name: 'npm' })).toBeVisible();
     await expect(footer.getByRole('link', { name: 'Docs' })).toBeVisible();
     await expect(footer.getByText('Apache 2.0 License')).toBeVisible();
@@ -48,10 +55,9 @@ test.describe('Landing page', () => {
 test.describe('Navigation', () => {
   test('can navigate from landing to inspector', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: 'Try Inspector' }).click();
+    await page.getByRole('link', { name: 'Try the Inspector' }).click();
     await expect(page).toHaveURL('/inspector');
-    await expect(page.getByRole('link', { name: 'OCPP DebugKit' })).toBeVisible();
-    await expect(page.getByText('Inspector')).toBeVisible();
+    await expect(page.getByText('Inspector').first()).toBeVisible();
   });
 
   test('can navigate to docs', async ({ page }) => {
