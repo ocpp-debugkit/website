@@ -4,6 +4,8 @@ export default function TraceFormatPage() {
       <h1>Trace Format</h1>
       <p>
         DebugKit accepts three trace formats. All formats use the OCPP 1.6 JSON message structure.
+        It also reads and writes the vendor-neutral Open OCPP Trace interchange format, described
+        below.
       </p>
 
       <h2>JSON Object Format</h2>
@@ -54,6 +56,30 @@ export default function TraceFormatPage() {
 ]`}</code>
       </pre>
       <p>Direction is inferred; timestamps are null.</p>
+
+      <h2>Open OCPP Trace Format</h2>
+      <p>
+        The vendor-neutral{' '}
+        <a
+          href="https://github.com/open-ocpp-trace/specification"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open OCPP Trace
+        </a>{' '}
+        interchange format lets traces move between DebugKit and other OCPP tools. It is a stream of
+        records (JSONL or a JSON array), one frame per record:
+      </p>
+      <pre>
+        <code>{`{"schemaVersion":"1.1","timestamp":"2024-01-15T10:30:00.000Z","transport":"json","direction":"cp-to-csms","messageType":"CALL","messageId":"msg-001","action":"BootNotification","payload":{"chargePointVendor":"SyntheticVendor","chargePointModel":"SM-100"}}
+{"schemaVersion":"1.1","timestamp":"2024-01-15T10:30:00.500Z","transport":"json","direction":"csms-to-cp","messageType":"CALLRESULT","messageId":"msg-001","payload":{"status":"Accepted"}}`}</code>
+      </pre>
+      <p>
+        Each record also carries a <code>raw</code> field with the verbatim frame, so byte-exact or
+        malformed frames survive the round trip. The inspector auto-detects this format on paste;
+        write it back out with the <code>convert</code> CLI command. The parser and exporter are
+        checked against the format&apos;s conformance fixtures in CI.
+      </p>
 
       <h2>OCPP 1.6 JSON Message Structure</h2>
       <p>Three message types are supported:</p>

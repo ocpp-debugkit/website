@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@ocpp-debugkit/toolkit':
-        specifier: ^0.3.1
-        version: 0.3.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        specifier: ^0.4.0
+        version: 0.4.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       next:
         specifier: 16.2.10
         version: 16.2.10(@babel/core@7.29.7)(@playwright/test@1.61.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -424,8 +424,8 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@ocpp-debugkit/toolkit@0.3.1':
-    resolution: {integrity: sha512-cENflhAwRSvY51P8LtsBEzguGLDqWSWbQDszfbFCgdcC38Z+F3gjlD6XxpMhwtBBUHAXfDAPKwYaJtTls0GLwA==}
+  '@ocpp-debugkit/toolkit@0.4.0':
+    resolution: {integrity: sha512-A/k7RdH0hNJhxSeB2wxYDrVoAzF28J7nypjyzQFcknchp780F4RfR4d447zOZJcL30SsfREpKQ/mcL4fgs/1cw==}
     hasBin: true
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -2364,7 +2364,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@ocpp-debugkit/toolkit@0.3.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+  '@ocpp-debugkit/toolkit@0.4.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
     dependencies:
       commander: 13.1.0
       zod: 4.4.3
