@@ -126,6 +126,28 @@ export default function HomePage() {
         </p>
       </section>
 
+      {/* Open trace format */}
+      <section className="mx-auto max-w-3xl px-6 py-16 text-center">
+        <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">
+          Move traces between tools
+        </h2>
+        <p className="mx-auto mt-4 text-neutral-600 dark:text-neutral-400">
+          The toolkit reads and writes the vendor-neutral{' '}
+          <a
+            href="https://github.com/open-ocpp-trace/specification"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-neutral-900 dark:hover:text-white"
+          >
+            Open OCPP Trace
+          </a>{' '}
+          format, so a trace from a simulator, proxy, or CSMS test suite opens in
+          the inspector, and DebugKit can write the format back out for them. The
+          parser and exporter are checked against the format&apos;s conformance
+          fixtures in CI.
+        </p>
+      </section>
+
       {/* Capabilities */}
       <section className="mx-auto max-w-5xl px-6 py-16">
         <h2 className="text-center text-3xl font-bold text-neutral-900 dark:text-white">

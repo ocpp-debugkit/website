@@ -134,6 +134,25 @@ ocpp-debugkit ci --format json`}</code>
         <code>{`ocpp-debugkit diff trace-a.json trace-b.json`}</code>
       </pre>
 
+      <h2>convert</h2>
+      <p>
+        Convert any readable trace to the vendor-neutral Open OCPP Trace v1.1 format (JSONL), so it
+        can be consumed by other OCPP tools.
+      </p>
+      <pre>
+        <code>{`ocpp-debugkit convert <file> [options]`}</code>
+      </pre>
+      <h3>Options</h3>
+      <ul>
+        <li>
+          <code>-o, --output &lt;file&gt;</code> - Write converted trace to file (default: stdout)
+        </li>
+      </ul>
+      <p>Example:</p>
+      <pre>
+        <code>{`ocpp-debugkit convert trace.json -o trace.openocpp.jsonl`}</code>
+      </pre>
+
       <h2>Global Options</h2>
       <ul>
         <li>
